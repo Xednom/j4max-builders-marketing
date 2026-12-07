@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   modules: ['@nuxt/ui', '@nuxt/image', '@nuxtjs/sitemap'],
   site: {
-    url: 'https://www.j4max.builders',
+    url: 'https://www.j4maxbuilders.com',
   },
   app: {
     head: {

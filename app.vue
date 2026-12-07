@@ -13,7 +13,7 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'ConstructionBusiness',
         name: 'J4MAX Builders Inc.',
-        url: 'https://www.j4max.builders',
+        url: 'https://www.j4maxbuilders.com',
         description: 'Providing innovative and sustainable engineering solutions with excellence and integrity.',
         address: {
           '@type': 'PostalAddress',
