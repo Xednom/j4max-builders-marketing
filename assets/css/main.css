@@ -1,1 +1,85 @@
 @import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --color-navy: #020181;
+  --color-navy-deep: #010150;
+  --color-navy-raised: #0E0DA6;
+  --color-cyan: #27D0FC;
+  --color-paper: #F4F5FB;
+  --color-ink: #0A0A33;
+  --color-ink-muted: #474A75;
+  --color-on-navy: #FFFFFF;
+  --color-on-navy-muted: #C9CBF2;
+  --color-rule: #D8DAEC;
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-color: var(--color-navy) var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background-color: #ffffff;
+    caret-color: var(--color-navy);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  td {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background-color: var(--color-navy);
+    color: var(--color-on-navy);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.on-navy {
+  caret-color: var(--color-cyan);
+}
+
+.on-navy::selection,
+.on-navy ::selection {
+  background-color: var(--color-cyan);
+  color: var(--color-navy);
+}
+
+.on-navy:focus-visible,
+.on-navy :focus-visible {
+  outline-color: var(--color-cyan);
+}
