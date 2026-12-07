@@ -2,9 +2,9 @@
   <div>
     <HeroSection />
     <ClientsSection />
-    <AboutSection />
     <ServicesSection />
     <ProjectsSection />
+    <AboutSection />
     <ContactSection />
   </div>
 </template>
