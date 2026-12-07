@@ -8,22 +8,22 @@
         </NuxtLink>
 
         <nav aria-label="Primary" class="hidden md:flex items-center gap-7">
-          <NuxtLink
+          <a
             v-for="link in navLinks"
             :key="link.to"
-            :to="link.to"
+            :href="link.to"
             class="inline-flex min-h-11 items-center text-sm font-medium text-ink-muted hover:text-navy transition-colors duration-150 motion-reduce:transition-none"
           >
             {{ link.label }}
-          </NuxtLink>
+          </a>
         </nav>
 
-        <NuxtLink
-          to="#contact"
+        <a
+          href="#contact"
           class="hidden md:inline-flex min-h-11 items-center justify-center px-4 text-sm font-bold text-on-navy bg-navy hover:bg-navy-deep rounded-[2px] transition-colors duration-150 motion-reduce:transition-none shrink-0"
         >
           Request a quote
-        </NuxtLink>
+        </a>
 
         <button
           ref="menuButtonRef"
@@ -45,22 +45,22 @@
         class="md:hidden border-t border-rule bg-white"
       >
         <div class="max-w-6xl mx-auto px-5 py-4 flex flex-col">
-          <NuxtLink
+          <a
             v-for="link in navLinks"
             :key="link.to"
-            :to="link.to"
+            :href="link.to"
             class="min-h-12 flex items-center text-base font-medium text-ink hover:text-navy border-b border-rule last:border-b-0 transition-colors duration-150 motion-reduce:transition-none"
             @click="closeMenu(false)"
           >
             {{ link.label }}
-          </NuxtLink>
-          <NuxtLink
-            to="#contact"
+          </a>
+          <a
+            href="#contact"
             class="mt-4 min-h-12 inline-flex items-center justify-center px-5 py-3 text-base font-bold text-on-navy bg-navy hover:bg-navy-deep rounded-[2px] transition-colors duration-150 motion-reduce:transition-none"
             @click="closeMenu(false)"
           >
             Request a quote
-          </NuxtLink>
+          </a>
         </div>
       </nav>
     </header>
@@ -110,9 +110,9 @@
             <h2 class="text-sm font-bold tracking-[0.04em] uppercase text-on-navy mb-4">Navigation</h2>
             <ul class="text-sm text-on-navy-muted">
               <li v-for="link in navLinks" :key="link.to">
-                <NuxtLink :to="link.to" class="inline-flex min-h-11 items-center hover:text-cyan transition-colors duration-150 motion-reduce:transition-none">
+                <a :href="link.to" class="inline-flex min-h-11 items-center hover:text-cyan transition-colors duration-150 motion-reduce:transition-none">
                   {{ link.label }}
-                </NuxtLink>
+                </a>
               </li>
             </ul>
           </div>
