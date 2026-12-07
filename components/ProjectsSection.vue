@@ -6,7 +6,7 @@
           Projects
         </h2>
         <p class="mt-3 text-[1.0625rem] leading-[1.6] text-ink-muted max-w-[68ch]">
-          Status as of April 2025, from our company profile.
+          Sites in Metro Manila, Laguna, Cavite, Batangas, Rizal, Pampanga, Tarlac, Cebu and Davao. Status as of April 2025, from our company profile.
         </p>
       </div>
 
@@ -56,8 +56,9 @@
             </thead>
             <tbody class="divide-y divide-rule border-b border-rule">
               <tr
-                v-for="project in visibleProjects"
+                v-for="(project, index) in filteredProjects"
                 :key="`${project.site}-${project.status}`"
+                v-show="showAll || index < INITIAL_VISIBLE"
                 class="align-top"
               >
                 <td class="py-4 pr-6 font-bold text-ink">
@@ -74,11 +75,12 @@
           </table>
         </div>
 
-        <ul class="md:hidden divide-y divide-rule border-y border-rule tabular-nums">
+        <ul class="md:hidden border-b border-rule tabular-nums">
           <li
-            v-for="project in visibleProjects"
+            v-for="(project, index) in filteredProjects"
             :key="`${project.site}-${project.status}`"
-            class="py-4 space-y-1.5"
+            v-show="showAll || index < INITIAL_VISIBLE"
+            class="border-t border-rule py-4 space-y-1.5"
           >
             <div class="flex items-baseline justify-between gap-3">
               <p class="font-bold text-ink break-words">
@@ -194,10 +196,6 @@ const filteredProjects = computed(() => {
   if (activeTab.value === 'all') return projects
   return projects.filter((project) => project.tags.includes(activeTab.value))
 })
-
-const visibleProjects = computed(() =>
-  showAll.value ? filteredProjects.value : filteredProjects.value.slice(0, INITIAL_VISIBLE)
-)
 
 async function toggleShowAll(event) {
   const button = event.currentTarget
