@@ -99,7 +99,7 @@
             type="button"
             :aria-expanded="showAll"
             class="min-h-11 px-5 text-sm font-bold border border-navy bg-white text-navy hover:bg-navy hover:text-on-navy transition-colors duration-150 motion-reduce:transition-none cursor-pointer tabular-nums"
-            @click="showAll = !showAll"
+            @click="toggleShowAll"
           >
             {{ showAll ? 'Show fewer' : `Show all ${filteredProjects.length}` }}
           </button>
@@ -110,7 +110,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 
 const INITIAL_VISIBLE = 12
 
@@ -198,6 +198,15 @@ const filteredProjects = computed(() => {
 const visibleProjects = computed(() =>
   showAll.value ? filteredProjects.value : filteredProjects.value.slice(0, INITIAL_VISIBLE)
 )
+
+async function toggleShowAll(event) {
+  const button = event.currentTarget
+  showAll.value = !showAll.value
+  if (showAll.value) return
+  // collapsing removes rows above the button, so keep the focused button on screen
+  await nextTick()
+  button.scrollIntoView({ block: 'center', behavior: 'instant' })
+}
 
 function selectFilter(value) {
   activeTab.value = value
