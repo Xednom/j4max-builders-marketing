@@ -199,12 +199,13 @@ const visibleProjects = computed(() =>
   showAll.value ? filteredProjects.value : filteredProjects.value.slice(0, INITIAL_VISIBLE)
 )
 
-async function toggleShowAll() {
+async function toggleShowAll(event) {
+  const button = event.currentTarget
   showAll.value = !showAll.value
   if (showAll.value) return
-  // collapsing removes rows above the button, so bring the reader back to the list
+  // collapsing removes rows above the button, so keep the focused button on screen
   await nextTick()
-  document.getElementById('projects').scrollIntoView()
+  button.scrollIntoView({ block: 'center', behavior: 'instant' })
 }
 
 function selectFilter(value) {
