@@ -84,5 +84,11 @@ const services: Service[] = [
     recentWork:
       '21 ASEAN Summit Villas (294 units); Convergys Philippines (VRF); TelePhilippines (VRF parts)',
   },
+  {
+    name: 'Preventive Maintenance',
+    icon: 'i-lucide-wrench',
+    recentWork:
+      'TelePhilippines (TP McKinley West, Vertis North); Boehringer Ingelheim (Alabang, Makati); AIG Philippines; Safeway Philtech',
+  },
 ]
 </script>
